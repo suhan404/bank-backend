@@ -429,6 +429,11 @@ async function run() {
 
 
         //about customer account
+        app.get("/accounts/allaccounts", async (req, res) => {
+            const result = await accountCollection.find().toArray();
+            res.send(result);
+        })
+
         app.post("/accounts/createaccount", async (req, res) => {
             const account = req.body;
             const query = { email: account.email }
